@@ -198,6 +198,11 @@ def build_card(mod):
     summary = esc(mod["summary"])
     modrinth = f"https://modrinth.com/mod/{mod['slug']}"
     github = f"https://github.com/{mod['repo']}"
+    links = [("Modrinth", modrinth)]
+    if mod["curseforge"]:
+        links.append(("CurseForge", f"https://www.curseforge.com/minecraft/mc-mods/{mod['curseforge']}"))
+    links.append(("GitHub", github))
+    link_markup = " · ".join(f'<a href="{esc(url)}">{label}</a>' for label, url in links)
     icon = ""
     if mod.get("icon_url"):
         icon = (
@@ -224,7 +229,7 @@ def build_card(mod):
 {summary}<br>
 <sub>{esc(updated)} · MC {esc(mc)}</sub><br>
 <sub>{esc(loaders)}</sub><br>
-<sub><a href="{esc(modrinth)}">Modrinth</a> · <a href="{esc(github)}">GitHub</a></sub>
+<sub>{link_markup}</sub>
 </td>'''
 
 
@@ -233,7 +238,7 @@ def build_utility_card(results, total, version_count):
 <strong>All {len(results)} projects</strong><br>
 <sub>Daily snapshot from Modrinth</sub>
 <br><br>
-Each mod has its own GitHub repo and Modrinth page.<br>
+Each mod has its own GitHub repo, Modrinth page and CurseForge page.<br>
 <sub>{total:,} downloads · {version_count} Minecraft versions</sub><br>
 <sub><a href="https://github.com/Fi3w0">GitHub profile</a> · <a href="https://modrinth.com/user/Fi3w0">Modrinth profile</a> · <a href="mods.json">mods.json</a> · <a href="https://github.com/Fi3w0/Fiw-Mods/actions/workflows/update.yml">Sync status</a></sub>
 </td>'''
@@ -321,6 +326,7 @@ def main():
                 "name": name,
                 "slug": slug,
                 "repo": repo,
+                "curseforge": mod.get("curseforge"),
                 "summary": summary,
                 "icon_url": None,
                 "downloads": -1,
@@ -347,6 +353,7 @@ def main():
             "name": name,
             "slug": slug,
             "repo": repo,
+            "curseforge": mod.get("curseforge"),
             "summary": summary,
             "icon_url": project.get("icon_url"),
             "downloads": downloads,
