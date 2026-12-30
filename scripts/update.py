@@ -2,7 +2,8 @@
 """Update the FIW Mods README and dashboard from CurseForge.
 
 CurseForge's own API needs a key, so the numbers come from the public CFWidget mirror.
-previous_downloads in mods.json is the final Modrinth count (2026-12-30), added to the total.
+Every download count is CurseForge only. previous_downloads in mods.json is the final Modrinth
+count (2026-12-30), shown once as a side note and never added in.
 """
 
 import html
@@ -104,11 +105,13 @@ def loaders_text(loaders):
     return " · ".join(LOADERS.get(loader, loader.title()) for loader in loaders) or "—"
 
 
-def build_hero(results, total, loaders_union, latest_mc, version_count, checked):
+def previous_text(previous):
+    return f"+{previous:,} earlier on Modrinth" if previous else "across all mods"
+
+
+def build_hero(results, total, previous, loaders_union, latest_mc, version_count, checked):
     successful = [mod for mod in results if mod["downloads"] >= 0]
     by_downloads = sorted(successful, key=lambda mod: mod["downloads"], reverse=True)
-    top2 = sum(mod["downloads"] for mod in by_downloads[:2])
-    top2_pct = round(100 * top2 / total) if total else 0
 
     latest_release = max(
         (mod for mod in successful if mod["latest_date_parsed"]),
@@ -125,7 +128,7 @@ def build_hero(results, total, loaders_union, latest_mc, version_count, checked)
         release_sub = "no release data"
 
     tiles = [
-        ("TOTAL DOWNLOADS", f"{total:,}", f"{top2_pct}% in top 2 mods", "#3fb950"),
+        ("CURSEFORGE DOWNLOADS", f"{total:,}", previous_text(previous), "#3fb950"),
         ("CATALOG", f"{len(results)} mods", loaders_union, "#8b949e"),
         ("LATEST MINECRAFT", latest_mc, f"{version_count} versions covered", "#8b949e"),
         ("LATEST RELEASE", release_name, release_sub, "#8b949e"),
@@ -165,7 +168,7 @@ def build_hero(results, total, loaders_union, latest_mc, version_count, checked)
 
     total_text = f"{total:,}"
     aria = (
-        f"FIW Mods dashboard: {total_text} downloads across {len(results)} mods, "
+        f"FIW Mods dashboard: {total_text} CurseForge downloads across {len(results)} mods, "
         f"latest Minecraft {latest_mc}, checked {checked}."
     )
 
@@ -199,7 +202,7 @@ def build_hero(results, total, loaders_union, latest_mc, version_count, checked)
 <line x1="32" y1="76" x2="1168" y2="76" stroke="#1e2736"/>
 {''.join(tile_markup)}
 <text x="32" y="232" fill="#8b949e" font-size="14" font-family="{MONO}" letter-spacing="0.8">DOWNLOAD SHARE BY MOD</text>
-<text x="1168" y="232" text-anchor="end" fill="#6e7681" font-size="14" font-family="{MONO}">CurseForge plus earlier Modrinth downloads</text>
+<text x="1168" y="232" text-anchor="end" fill="#6e7681" font-size="14" font-family="{MONO}">Updated daily from CurseForge</text>
 <g clip-path="url(#share-bar)">
 {''.join(segments)}
 </g>
@@ -251,7 +254,7 @@ def build_utility_card(results, total, version_count):
 <sub>Daily snapshot from CurseForge</sub>
 <br><br>
 Each mod has its own GitHub repo and CurseForge page.<br>
-<sub>{total:,} downloads · {version_count} Minecraft versions</sub><br>
+<sub>{total:,} CurseForge downloads · {version_count} Minecraft versions</sub><br>
 <sub><a href="https://github.com/Fi3w0">GitHub profile</a> · <a href="{PROFILE}">CurseForge profile</a> · <a href="mods.json">mods.json</a> · <a href="https://github.com/Fi3w0/Fiw-Mods/actions/workflows/update.yml">Sync status</a></sub>
 </td>'''
 
@@ -272,7 +275,7 @@ def build_matrix(results):
         "<details>",
         "<summary><strong>Full Minecraft version and loader matrix</strong></summary>",
         "",
-        "| Mod | Latest | Released | Minecraft | Loaders | Downloads |",
+        "| Mod | Latest | Released | Minecraft | Loaders | CurseForge downloads |",
         "| --- | --- | --- | --- | --- | ---: |",
     ]
     for mod in results:
@@ -295,9 +298,9 @@ def build_matrix(results):
     return "\n".join(lines)
 
 
-def build_block(results, total, loaders_union, latest_mc, version_count, checked):
+def build_block(results, total, previous, loaders_union, latest_mc, version_count, checked):
     alt = (
-        f"FIW Mods dashboard: {total:,} downloads across {len(results)} mods, "
+        f"FIW Mods dashboard: {total:,} CurseForge downloads across {len(results)} mods, "
         f"supporting {loaders_union.replace(' / ', ', ')}; latest Minecraft {latest_mc}."
     )
     return "\n".join(
@@ -306,13 +309,13 @@ def build_block(results, total, loaders_union, latest_mc, version_count, checked
             "",
             "## Mods",
             "",
-            f"**{total:,} downloads** · **{len(results)} mods** · {esc(loaders_union)} · latest **Minecraft {esc(latest_mc)}**",
+            f"**{total:,} CurseForge downloads** · **{len(results)} mods** · {esc(loaders_union)} · latest **Minecraft {esc(latest_mc)}**",
             "",
             build_cards(results, total, version_count),
             "",
             build_matrix(results),
             "",
-            f'<sub>Checked {esc(checked)} · stats from CurseForge, downloads include earlier Modrinth ones · generated by <a href="scripts/update.py">scripts/update.py</a> from <a href="mods.json">mods.json</a>.</sub>',
+            f'<sub>Checked {esc(checked)} · stats from CurseForge ({previous_text(previous)}, not counted here) · generated by <a href="scripts/update.py">scripts/update.py</a> from <a href="mods.json">mods.json</a>.</sub>',
         ]
     )
 
@@ -321,6 +324,7 @@ def main():
     mods = json.loads(MODS.read_text(encoding="utf-8"))
     results = []
     total = 0
+    previous = sum(mod.get("previous_downloads", 0) for mod in mods)
 
     for mod in mods:
         name = mod["name"]
@@ -332,7 +336,7 @@ def main():
         try:
             project = get_json(f"{API}/{mod['curseforge_id']}")
             files = project["files"]
-            downloads = project["downloads"]["total"] + mod.get("previous_downloads", 0)
+            downloads = project["downloads"]["total"]
         except Exception as error:
             print(f"{slug}: {error}")
             results.append({
@@ -392,11 +396,11 @@ def main():
 
     HERO.parent.mkdir(parents=True, exist_ok=True)
     HERO.write_text(
-        build_hero(results, total, loaders_union, latest_mc, len(game_versions), checked),
+        build_hero(results, total, previous, loaders_union, latest_mc, len(game_versions), checked),
         encoding="utf-8",
     )
 
-    block = build_block(results, total, loaders_union, latest_mc, len(game_versions), checked)
+    block = build_block(results, total, previous, loaders_union, latest_mc, len(game_versions), checked)
     text = README.read_text(encoding="utf-8")
     if START not in text or END not in text:
         raise SystemExit("README markers missing")
