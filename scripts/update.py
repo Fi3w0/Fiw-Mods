@@ -32,7 +32,7 @@ LOADERS = {
     "quilt": "Quilt",
 }
 
-COLORS = ["#3fb950", "#2f81f7", "#a371f7", "#d29922", "#f778ba", "#79c0ff", "#8b949e"]
+COLORS = ["#3fb950", "#2f81f7", "#a371f7", "#d29922", "#f778ba", "#79c0ff", "#8b949e", "#ff7b72"]
 FONT = "system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"
 MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
 
@@ -136,7 +136,8 @@ def build_hero(results, total, previous, loaders_union, latest_mc, version_count
     tile_markup = []
     for index, (label, value, subtext, subcolor) in enumerate(tiles):
         x = 32 + index * 288
-        value_size = 26 if index == 3 else 34
+        # Monospace glyphs are about 0.62 em wide; keep long names inside the 236 px tile.
+        value_size = min(26 if index == 3 else 34, int(236 / (0.62 * max(len(value), 1))))
         tile_markup.append(
             f'<rect x="{x}" y="94" width="272" height="104" rx="10" fill="#151c27" stroke="#263040"/>'
             f'<text x="{x + 18}" y="120" fill="#8b949e" font-size="14" font-family="{MONO}" letter-spacing="0.8">{esc(label)}</text>'
@@ -152,6 +153,7 @@ def build_hero(results, total, previous, loaders_union, latest_mc, version_count
         widths[-1] += 1136 - sum(widths)
         x = 32
         slot = 1136 / len(share_mods)
+        legend_size = 15 if len(share_mods) <= 7 else 13
         for index, (mod, width) in enumerate(zip(share_mods, widths)):
             color = COLORS[index % len(COLORS)]
             segments.append(f'<rect x="{x}" y="244" width="{width}" height="18" fill="{color}"/>')
@@ -159,7 +161,7 @@ def build_hero(results, total, previous, loaders_union, latest_mc, version_count
             lx = 32 + index * slot
             legend.append(
                 f'<rect x="{lx:.1f}" y="276" width="8" height="8" rx="2" fill="{color}"/>'
-                f'<text x="{lx + 14:.1f}" y="284" fill="#c9d1d9" font-size="15" font-family="{FONT}">'
+                f'<text x="{lx + 14:.1f}" y="284" fill="#c9d1d9" font-size="{legend_size}" font-family="{FONT}">'
                 f'{esc(short_name(mod["name"]))} {percent}%</text>'
             )
             x += width
@@ -215,8 +217,9 @@ def build_card(mod):
     name = esc(mod["name"])
     summary = esc(mod["summary"])
     page = f"{PAGE}/{mod['curseforge']}"
-    github = f"https://github.com/{mod['repo']}"
-    links = [("CurseForge", page), ("GitHub", github)]
+    links = [("CurseForge", page)]
+    if mod["repo"]:
+        links.append(("GitHub", f"https://github.com/{mod['repo']}"))
     link_markup = " · ".join(f'<a href="{esc(url)}">{label}</a>' for label, url in links)
     icon = ""
     if mod.get("icon_url"):
@@ -329,7 +332,7 @@ def main():
     for mod in mods:
         name = mod["name"]
         slug = mod["curseforge"]
-        repo = mod["repo"]
+        repo = mod.get("repo")  # left out when the source is private
         summary = mod.get("summary", "—")
         page = f"{PAGE}/{slug}"
 
