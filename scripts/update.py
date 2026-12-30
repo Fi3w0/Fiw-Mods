@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
-"""Update the FIW Mods README and dashboard from Modrinth."""
+"""Update the FIW Mods README and dashboard from CurseForge.
+
+CurseForge's own API needs a key, so the numbers come from the public CFWidget mirror.
+previous_downloads in mods.json is the final Modrinth count (2026-12-30), added to the total.
+"""
 
 import html
 import json
-import os
 import re
+import time
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -16,7 +20,9 @@ HERO = ROOT / "assets" / "hero.svg"
 START = "<!-- stats:start -->"
 END = "<!-- stats:end -->"
 USER_AGENT = "Fiw-Mods/1.0 (https://github.com/Fi3w0/Fiw-Mods)"
-TOKEN = os.environ.get("MODRINTH_TOKEN")
+API = "https://api.cfwidget.com"
+PAGE = "https://www.curseforge.com/minecraft/mc-mods"
+PROFILE = "https://www.curseforge.com/members/fi3w0/projects"
 
 LOADERS = {
     "fabric": "Fabric",
@@ -36,11 +42,20 @@ def esc(value):
 
 def get_json(url):
     headers = {"User-Agent": USER_AGENT, "Accept": "application/json"}
-    if TOKEN:
-        headers["Authorization"] = f"Bearer {TOKEN}"
     request = urllib.request.Request(url, headers=headers)
-    with urllib.request.urlopen(request, timeout=30) as response:
-        return json.load(response)
+    for attempt in range(4):
+        # CFWidget answers 202 without data while it fetches a project it has not cached.
+        with urllib.request.urlopen(request, timeout=30) as response:
+            if response.status == 200:
+                return json.load(response)
+        time.sleep(5 * (attempt + 1))
+    raise RuntimeError("no data yet")
+
+
+def file_version(file):
+    """Mod version out of a file title such as 'Fiw Graves 1.3.0 (Fabric 26.3)'."""
+    match = re.search(r"(\d+(?:\.\d+)+\S*) \(", file.get("display", ""))
+    return match.group(1) if match else ""
 
 
 def minecraft_key(version):
@@ -184,7 +199,7 @@ def build_hero(results, total, loaders_union, latest_mc, version_count, checked)
 <line x1="32" y1="76" x2="1168" y2="76" stroke="#1e2736"/>
 {''.join(tile_markup)}
 <text x="32" y="232" fill="#8b949e" font-size="14" font-family="{MONO}" letter-spacing="0.8">DOWNLOAD SHARE BY MOD</text>
-<text x="1168" y="232" text-anchor="end" fill="#6e7681" font-size="14" font-family="{MONO}">Modrinth lifetime totals</text>
+<text x="1168" y="232" text-anchor="end" fill="#6e7681" font-size="14" font-family="{MONO}">CurseForge plus earlier Modrinth downloads</text>
 <g clip-path="url(#share-bar)">
 {''.join(segments)}
 </g>
@@ -196,17 +211,14 @@ def build_hero(results, total, loaders_union, latest_mc, version_count, checked)
 def build_card(mod):
     name = esc(mod["name"])
     summary = esc(mod["summary"])
-    modrinth = f"https://modrinth.com/mod/{mod['slug']}"
+    page = f"{PAGE}/{mod['curseforge']}"
     github = f"https://github.com/{mod['repo']}"
-    links = [("Modrinth", modrinth)]
-    if mod["curseforge"]:
-        links.append(("CurseForge", f"https://www.curseforge.com/minecraft/mc-mods/{mod['curseforge']}"))
-    links.append(("GitHub", github))
+    links = [("CurseForge", page), ("GitHub", github)]
     link_markup = " · ".join(f'<a href="{esc(url)}">{label}</a>' for label, url in links)
     icon = ""
     if mod.get("icon_url"):
         icon = (
-            f'<a href="{esc(modrinth)}"><img src="{esc(mod["icon_url"])}" width="40" height="40" '
+            f'<a href="{esc(page)}"><img src="{esc(mod["icon_url"])}" width="40" height="40" '
             f'align="left" alt="{name} icon"></a>'
         )
 
@@ -223,8 +235,8 @@ def build_card(mod):
     loaders = loaders_text(mod["loaders"])
 
     return f'''<td width="50%" valign="top">
-{icon}<strong><a href="{esc(modrinth)}">{name}</a></strong><br>
-<sub><a href="{esc(modrinth)}"><strong>{downloads}</strong></a> downloads · {latest}</sub>
+{icon}<strong><a href="{esc(page)}">{name}</a></strong><br>
+<sub><a href="{esc(page)}"><strong>{downloads}</strong></a> downloads · {latest}</sub>
 <br><br>
 {summary}<br>
 <sub>{esc(updated)} · MC {esc(mc)}</sub><br>
@@ -236,11 +248,11 @@ def build_card(mod):
 def build_utility_card(results, total, version_count):
     return f'''<td width="50%" valign="top">
 <strong>All {len(results)} projects</strong><br>
-<sub>Daily snapshot from Modrinth</sub>
+<sub>Daily snapshot from CurseForge</sub>
 <br><br>
-Each mod has its own GitHub repo, Modrinth page and CurseForge page.<br>
+Each mod has its own GitHub repo and CurseForge page.<br>
 <sub>{total:,} downloads · {version_count} Minecraft versions</sub><br>
-<sub><a href="https://github.com/Fi3w0">GitHub profile</a> · <a href="https://modrinth.com/user/Fi3w0">Modrinth profile</a> · <a href="mods.json">mods.json</a> · <a href="https://github.com/Fi3w0/Fiw-Mods/actions/workflows/update.yml">Sync status</a></sub>
+<sub><a href="https://github.com/Fi3w0">GitHub profile</a> · <a href="{PROFILE}">CurseForge profile</a> · <a href="mods.json">mods.json</a> · <a href="https://github.com/Fi3w0/Fiw-Mods/actions/workflows/update.yml">Sync status</a></sub>
 </td>'''
 
 
@@ -265,7 +277,7 @@ def build_matrix(results):
     ]
     for mod in results:
         name = esc(mod["name"])
-        modrinth = f"https://modrinth.com/mod/{mod['slug']}"
+        page = f"{PAGE}/{mod['curseforge']}"
         latest = (
             f'[v{mod["latest_version"]}]({mod["latest_url"]})'
             if mod["latest_version"]
@@ -276,7 +288,7 @@ def build_matrix(results):
         loaders = ", ".join(LOADERS.get(loader, loader.title()) for loader in mod["loaders"]) or "—"
         downloads = f"{mod['downloads']:,}" if mod["downloads"] >= 0 else "—"
         lines.append(
-            f"| [{name}]({modrinth}) | {latest} | {released} | {versions} | {loaders} | {downloads} |"
+            f"| [{name}]({page}) | {latest} | {released} | {versions} | {loaders} | {downloads} |"
         )
 
     lines += ["", "</details>"]
@@ -290,7 +302,7 @@ def build_block(results, total, loaders_union, latest_mc, version_count, checked
     )
     return "\n".join(
         [
-            f'<p><a href="https://modrinth.com/user/Fi3w0"><img src="assets/hero.svg" alt="{esc(alt)}"></a></p>',
+            f'<p><a href="{PROFILE}"><img src="assets/hero.svg" alt="{esc(alt)}"></a></p>',
             "",
             "## Mods",
             "",
@@ -300,7 +312,7 @@ def build_block(results, total, loaders_union, latest_mc, version_count, checked
             "",
             build_matrix(results),
             "",
-            f'<sub>Checked {esc(checked)} · stats from Modrinth · generated by <a href="scripts/update.py">scripts/update.py</a> from <a href="mods.json">mods.json</a>.</sub>',
+            f'<sub>Checked {esc(checked)} · stats from CurseForge, downloads include earlier Modrinth ones · generated by <a href="scripts/update.py">scripts/update.py</a> from <a href="mods.json">mods.json</a>.</sub>',
         ]
     )
 
@@ -312,26 +324,26 @@ def main():
 
     for mod in mods:
         name = mod["name"]
-        slug = mod["slug"]
+        slug = mod["curseforge"]
         repo = mod["repo"]
         summary = mod.get("summary", "—")
-        modrinth = f"https://modrinth.com/mod/{slug}"
+        page = f"{PAGE}/{slug}"
 
         try:
-            project = get_json(f"https://api.modrinth.com/v2/project/{slug}")
-            versions = get_json(f"https://api.modrinth.com/v2/project/{slug}/version")
+            project = get_json(f"{API}/{mod['curseforge_id']}")
+            files = project["files"]
+            downloads = project["downloads"]["total"] + mod.get("previous_downloads", 0)
         except Exception as error:
             print(f"{slug}: {error}")
             results.append({
                 "name": name,
-                "slug": slug,
                 "repo": repo,
-                "curseforge": mod.get("curseforge"),
+                "curseforge": slug,
                 "summary": summary,
                 "icon_url": None,
                 "downloads": -1,
                 "latest_version": "",
-                "latest_url": modrinth,
+                "latest_url": page,
                 "latest_date": None,
                 "latest_date_parsed": None,
                 "game_versions": [],
@@ -339,41 +351,30 @@ def main():
             })
             continue
 
-        downloads = project.get("downloads", 0)
         total += downloads
-        latest = max(versions, key=lambda version: version.get("date_published", "")) if versions else None
-        latest_date = latest.get("date_published") if latest else None
-        latest_url = (
-            f"https://modrinth.com/mod/{slug}/version/{latest['id']}"
-            if latest and latest.get("id")
-            else f"https://modrinth.com/mod/{slug}/versions"
-        )
+        latest = max(files, key=lambda file: file.get("uploaded_at", "")) if files else None
+        latest_date = latest.get("uploaded_at") if latest else None
+        tags = {tag for file in files for tag in file.get("versions", [])}
 
         results.append({
             "name": name,
-            "slug": slug,
             "repo": repo,
-            "curseforge": mod.get("curseforge"),
+            "curseforge": slug,
             "summary": summary,
-            "icon_url": project.get("icon_url"),
+            "icon_url": project.get("thumbnail"),
             "downloads": downloads,
-            "latest_version": latest.get("version_number", "") if latest else "",
-            "latest_url": latest_url,
+            "latest_version": file_version(latest) if latest else "",
+            "latest_url": latest["url"] if latest else f"{page}/files",
             "latest_date": latest_date,
             "latest_date_parsed": parse_date(latest_date),
             "game_versions": sorted(
-                {game for version in versions for game in version.get("game_versions", [])},
-                key=minecraft_key,
-                reverse=True,
+                (tag for tag in tags if tag[0].isdigit()), key=minecraft_key, reverse=True
             ),
-            "loaders": sorted(
-                {loader for version in versions for loader in version.get("loaders", [])},
-                key=str.lower,
-            ),
+            "loaders": sorted(key for key, label in LOADERS.items() if label in tags),
         })
 
     if not any(mod["downloads"] >= 0 for mod in results):
-        raise SystemExit("all Modrinth requests failed")
+        raise SystemExit("all CurseForge requests failed")
 
     results.sort(key=lambda mod: (-mod["downloads"], mod["name"].lower()))
     game_versions = sorted(

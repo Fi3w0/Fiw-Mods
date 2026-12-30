@@ -1,51 +1,58 @@
 [
   {
     "name": "FIW Bosses",
-    "slug": "fiw-bosses",
     "curseforge": "fiw-bosses",
+    "curseforge_id": 1882128,
     "repo": "Fi3w0/Fiw-Bosses",
-    "summary": "JSON boss framework"
+    "summary": "JSON boss framework",
+    "previous_downloads": 15733
   },
   {
     "name": "FIW Custom Items",
-    "slug": "fiw-custom-items",
     "curseforge": "fiw-custom-items",
+    "curseforge_id": 1882111,
     "repo": "Fi3w0/Fiw-Tools",
-    "summary": "JSON custom items and abilities"
+    "summary": "JSON custom items and abilities",
+    "previous_downloads": 3136
   },
   {
     "name": "FIW AntiCheat",
-    "slug": "fiw-anticheat",
     "curseforge": "fiw-anticheat",
+    "curseforge_id": 1882120,
     "repo": "Fi3w0/Fiw-Anticheat",
-    "summary": "Mod verification and anti-cheat"
+    "summary": "Mod verification and anti-cheat",
+    "previous_downloads": 13268
   },
   {
     "name": "FIW Admin Utilities",
-    "slug": "fiw-admin-utilitys",
     "curseforge": "fiw-admin-utilities",
+    "curseforge_id": 1882099,
     "repo": "Fi3w0/fiw-admin-utilitys",
-    "summary": "Maintenance and moderation tools"
+    "summary": "Maintenance and moderation tools",
+    "previous_downloads": 2028
   },
   {
     "name": "FIW Graves",
-    "slug": "fiw-graves",
     "curseforge": "fiw-graves",
+    "curseforge_id": 1882090,
     "repo": "Fi3w0/Fiw-Graves",
-    "summary": "Death chests and loot backup"
+    "summary": "Death chests and loot backup",
+    "previous_downloads": 862
   },
   {
     "name": "FIW Warp",
-    "slug": "fiw-warp",
     "curseforge": "fiw-warp",
+    "curseforge_id": 1882095,
     "repo": "Fi3w0/Fiw-Warp",
-    "summary": "Homes, warps and back teleport"
+    "summary": "Homes, warps and back teleport",
+    "previous_downloads": 705
   },
   {
     "name": "FIW Clock",
-    "slug": "fiw-clock",
     "curseforge": "fiw-clock",
+    "curseforge_id": 1882106,
     "repo": "Fi3w0/Fiw-Clock",
-    "summary": "Playtime, kills and deaths"
+    "summary": "Playtime, kills and deaths",
+    "previous_downloads": 564
   }
 ]

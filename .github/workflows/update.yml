@@ -1,4 +1,4 @@
-# Refresh Modrinth stats once a day at 06:00 UTC.
+# Refresh CurseForge stats once a day at 06:00 UTC.
 name: Update mod stats
 
 on:
@@ -16,8 +16,6 @@ jobs:
       - uses: actions/checkout@v7
 
       - name: Update README
-        env:
-          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
         run: python3 scripts/update.py
 
       - name: Commit changes
