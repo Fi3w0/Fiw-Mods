@@ -1,6 +1,9 @@
 # FIW Mods
 
-Minecraft mods by [Fi3w0](https://github.com/Fi3w0), mostly server-side. Downloads, versions and supported loaders refresh daily from CurseForge; report bugs on each mod's own repo.
+Minecraft mods by [Fi3w0](https://github.com/Fi3w0), mostly server-side. Download them from [CurseForge](https://www.curseforge.com/members/fi3w0/projects). Downloads, versions and supported loaders refresh daily; report bugs on each mod's own repo.
+
+> [!IMPORTANT]
+> **These mods are no longer available on Modrinth.** CurseForge is now the official place to download them and get updates. Old Modrinth links and launcher installs from Modrinth won't get new versions.
 
 <!-- stats:start -->
 <p><a href="https://www.curseforge.com/members/fi3w0/projects"><img src="assets/hero.svg" alt="FIW Mods dashboard: 37,132 downloads across 7 mods, supporting Fabric, Forge, NeoForge; latest Minecraft 26.3."></a></p>
