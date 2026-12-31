@@ -221,6 +221,10 @@ def build_card(mod):
     if mod["repo"]:
         links.append(("GitHub", f"https://github.com/{mod['repo']}"))
     link_markup = " · ".join(f'<a href="{esc(url)}">{label}</a>' for label, url in links)
+    banner = f"assets/banners/{mod['curseforge']}.jpg"
+    art = ""
+    if (ROOT / banner).exists():
+        art = f'<a href="{esc(page)}"><img src="{banner}" width="100%" alt="{name} banner"></a><br>\n'
     icon = ""
     if mod.get("icon_url"):
         icon = (
@@ -241,7 +245,7 @@ def build_card(mod):
     loaders = loaders_text(mod["loaders"])
 
     return f'''<td width="50%" valign="top">
-{icon}<strong><a href="{esc(page)}">{name}</a></strong><br>
+{art}{icon}<strong><a href="{esc(page)}">{name}</a></strong><br>
 <sub><a href="{esc(page)}"><strong>{downloads}</strong></a> downloads · {latest}</sub>
 <br><br>
 {summary}<br>
