@@ -216,8 +216,8 @@ def build_hero(results, total, previous, loaders_union, latest_mc, version_count
 def build_card(mod):
     name = esc(mod["name"])
     summary = esc(mod["summary"])
-    page = f"{PAGE}/{mod['curseforge']}"
-    links = [("CurseForge", page)]
+    page = mod["page"]
+    links = [("CurseForge", page)] if mod["on_curseforge"] else []
     if mod["repo"]:
         links.append(("GitHub", f"https://github.com/{mod['repo']}"))
     link_markup = " · ".join(f'<a href="{esc(url)}">{label}</a>' for label, url in links)
@@ -240,13 +240,17 @@ def build_card(mod):
     else:
         latest = "—"
 
+    stats = f'<a href="{esc(page)}"><strong>{downloads}</strong></a> downloads · {latest}'
+    if not mod["on_curseforge"]:
+        stats = "Not on CurseForge yet"
+
     updated = f"Updated {relative_date(mod['latest_date'])}" if mod["latest_date"] else "No release data"
     mc = mc_range(mod["game_versions"])
     loaders = loaders_text(mod["loaders"])
 
     return f'''<td width="50%" valign="top">
 {art}{icon}<strong><a href="{esc(page)}">{name}</a></strong><br>
-<sub><a href="{esc(page)}"><strong>{downloads}</strong></a> downloads · {latest}</sub>
+<sub>{stats}</sub>
 <br><br>
 {summary}<br>
 <sub>{esc(updated)} · MC {esc(mc)}</sub><br>
@@ -287,7 +291,7 @@ def build_matrix(results):
     ]
     for mod in results:
         name = esc(mod["name"])
-        page = f"{PAGE}/{mod['curseforge']}"
+        page = mod["page"]
         latest = (
             f'[v{mod["latest_version"]}]({mod["latest_url"]})'
             if mod["latest_version"]
@@ -340,6 +344,15 @@ def main():
         summary = mod.get("summary", "—")
         page = f"{PAGE}/{slug}"
 
+        if "curseforge_id" not in mod:      # not published there yet: the card links to the source
+            results.append({
+                "name": name, "repo": repo, "curseforge": slug, "summary": summary, "icon_url": mod.get("icon"),
+                "page": f"https://github.com/{repo}", "on_curseforge": False, "downloads": -1,
+                "latest_version": "", "latest_url": "", "latest_date": None, "latest_date_parsed": None,
+                "game_versions": mod.get("game_versions", []), "loaders": mod.get("loaders", []),
+            })
+            continue
+
         try:
             project = get_json(f"{API}/{mod['curseforge_id']}")
             files = project["files"]
@@ -351,7 +364,9 @@ def main():
                 "repo": repo,
                 "curseforge": slug,
                 "summary": summary,
-                "icon_url": None,
+                "page": page,
+                "on_curseforge": True,
+                "icon_url": mod.get("icon"),
                 "downloads": -1,
                 "latest_version": "",
                 "latest_url": page,
@@ -372,6 +387,8 @@ def main():
             "repo": repo,
             "curseforge": slug,
             "summary": summary,
+            "page": page,
+            "on_curseforge": True,
             "icon_url": project.get("thumbnail"),
             "downloads": downloads,
             "latest_version": file_version(latest) if latest else "",

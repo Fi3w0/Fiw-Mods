@@ -60,5 +60,13 @@
     "curseforge": "project-timeless",
     "curseforge_id": 1900576,
     "summary": "Rifts, dungeon rooms and horror"
+  },
+  {
+    "name": "Applied Synapse",
+    "curseforge": "applied-synapse",
+    "repo": "Fi3w0/Applied-Synapse",
+    "summary": "Applied Energistics 2 add-on",
+    "icon": "assets/applied-synapse-icon.png",
+    "curseforge_id": 1918880
   }
 ]
