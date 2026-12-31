@@ -6,18 +6,18 @@ Minecraft mods by [Fi3w0](https://github.com/Fi3w0), mostly server-side. Downloa
 > **These mods are no longer listed or updated on Modrinth.** CurseForge is now the official place to download them and get updates. Old Modrinth links and launcher installs from Modrinth won't get new versions.
 
 <!-- stats:start -->
-<p><a href="https://www.curseforge.com/members/fi3w0/projects"><img src="assets/hero.svg" alt="FIW Mods dashboard: 1,026 CurseForge downloads across 9 mods, supporting Fabric, Forge, NeoForge; latest Minecraft 26.4.1."></a></p>
+<p><a href="https://www.curseforge.com/members/fi3w0/projects"><img src="assets/hero.svg" alt="FIW Mods dashboard: 1,075 CurseForge downloads across 9 mods, supporting Fabric, Forge, NeoForge; latest Minecraft 26.4.1."></a></p>
 
 ## Mods
 
-**1,026 CurseForge downloads** · **9 mods** · Fabric / Forge / NeoForge · latest **Minecraft 26.4.1**
+**1,075 CurseForge downloads** · **9 mods** · Fabric / Forge / NeoForge · latest **Minecraft 26.4.1**
 
 <table>
 <tr>
 <td width="50%" valign="top">
 <a href="https://www.curseforge.com/minecraft/mc-mods/fiw-bosses"><img src="assets/banners/fiw-bosses.jpg" width="100%" alt="FIW Bosses banner"></a><br>
 <a href="https://www.curseforge.com/minecraft/mc-mods/fiw-bosses"><img src="https://media.forgecdn.net/avatars/thumbnails/2365/582/256/256/639342602991012066.png" width="40" height="40" align="left" alt="FIW Bosses icon"></a><strong><a href="https://www.curseforge.com/minecraft/mc-mods/fiw-bosses">FIW Bosses</a></strong><br>
-<sub><a href="https://www.curseforge.com/minecraft/mc-mods/fiw-bosses"><strong>257</strong></a> downloads · <a href="https://www.curseforge.com/minecraft/mc-mods/fiw-bosses/files/10388000"><code>v1.3.4</code></a></sub>
+<sub><a href="https://www.curseforge.com/minecraft/mc-mods/fiw-bosses"><strong>263</strong></a> downloads · <a href="https://www.curseforge.com/minecraft/mc-mods/fiw-bosses/files/10388000"><code>v1.3.4</code></a></sub>
 <br><br>
 JSON boss framework<br>
 <sub>Updated 13d ago · MC 1.20.1 to 26.3 (6 versions)</sub><br>
@@ -27,7 +27,7 @@ JSON boss framework<br>
 <td width="50%" valign="top">
 <a href="https://www.curseforge.com/minecraft/mc-mods/fiw-anticheat"><img src="assets/banners/fiw-anticheat.jpg" width="100%" alt="FIW AntiCheat banner"></a><br>
 <a href="https://www.curseforge.com/minecraft/mc-mods/fiw-anticheat"><img src="https://media.forgecdn.net/avatars/thumbnails/2365/580/256/256/639342602907978904.png" width="40" height="40" align="left" alt="FIW AntiCheat icon"></a><strong><a href="https://www.curseforge.com/minecraft/mc-mods/fiw-anticheat">FIW AntiCheat</a></strong><br>
-<sub><a href="https://www.curseforge.com/minecraft/mc-mods/fiw-anticheat"><strong>212</strong></a> downloads · <a href="https://www.curseforge.com/minecraft/mc-mods/fiw-anticheat/files/10385545"><code>v2.2.1</code></a></sub>
+<sub><a href="https://www.curseforge.com/minecraft/mc-mods/fiw-anticheat"><strong>214</strong></a> downloads · <a href="https://www.curseforge.com/minecraft/mc-mods/fiw-anticheat/files/10385545"><code>v2.2.1</code></a></sub>
 <br><br>
 Mod verification and anti-cheat<br>
 <sub>Updated 13d ago · MC 1.20.1 to 26.3 (6 versions)</sub><br>
@@ -39,7 +39,7 @@ Mod verification and anti-cheat<br>
 <td width="50%" valign="top">
 <a href="https://www.curseforge.com/minecraft/mc-mods/project-timeless"><img src="assets/banners/project-timeless.jpg" width="100%" alt="Project Timeless banner"></a><br>
 <a href="https://www.curseforge.com/minecraft/mc-mods/project-timeless"><img src="https://media.forgecdn.net/avatars/thumbnails/2337/148/256/256/639337212112413445.png" width="40" height="40" align="left" alt="Project Timeless icon"></a><strong><a href="https://www.curseforge.com/minecraft/mc-mods/project-timeless">Project Timeless</a></strong><br>
-<sub><a href="https://www.curseforge.com/minecraft/mc-mods/project-timeless"><strong>104</strong></a> downloads · <a href="https://www.curseforge.com/minecraft/mc-mods/project-timeless/files/10579635"><code>v1.0.0</code></a></sub>
+<sub><a href="https://www.curseforge.com/minecraft/mc-mods/project-timeless"><strong>126</strong></a> downloads · <a href="https://www.curseforge.com/minecraft/mc-mods/project-timeless/files/10579635"><code>v1.0.0</code></a></sub>
 <br><br>
 Rifts, dungeon rooms and horror<br>
 <sub>Updated 6d ago · MC 1.20.1 to 26.3 (6 versions)</sub><br>
@@ -61,7 +61,7 @@ JSON custom items and abilities<br>
 <td width="50%" valign="top">
 <a href="https://www.curseforge.com/minecraft/mc-mods/fiw-warp"><img src="assets/banners/fiw-warp.jpg" width="100%" alt="FIW Warp banner"></a><br>
 <a href="https://www.curseforge.com/minecraft/mc-mods/fiw-warp"><img src="https://media.forgecdn.net/avatars/thumbnails/2365/574/256/256/639342602704464687.png" width="40" height="40" align="left" alt="FIW Warp icon"></a><strong><a href="https://www.curseforge.com/minecraft/mc-mods/fiw-warp">FIW Warp</a></strong><br>
-<sub><a href="https://www.curseforge.com/minecraft/mc-mods/fiw-warp"><strong>87</strong></a> downloads · <a href="https://www.curseforge.com/minecraft/mc-mods/fiw-warp/files/10385433"><code>v1.2.0</code></a></sub>
+<sub><a href="https://www.curseforge.com/minecraft/mc-mods/fiw-warp"><strong>92</strong></a> downloads · <a href="https://www.curseforge.com/minecraft/mc-mods/fiw-warp/files/10385433"><code>v1.2.0</code></a></sub>
 <br><br>
 Homes, warps and back teleport<br>
 <sub>Updated 13d ago · MC 1.20.1 to 26.3 (6 versions)</sub><br>
@@ -71,7 +71,7 @@ Homes, warps and back teleport<br>
 <td width="50%" valign="top">
 <a href="https://www.curseforge.com/minecraft/mc-mods/fiw-admin-utilities"><img src="assets/banners/fiw-admin-utilities.jpg" width="100%" alt="FIW Admin Utilities banner"></a><br>
 <a href="https://www.curseforge.com/minecraft/mc-mods/fiw-admin-utilities"><img src="https://media.forgecdn.net/avatars/thumbnails/2365/576/256/256/639342602735029122.png" width="40" height="40" align="left" alt="FIW Admin Utilities icon"></a><strong><a href="https://www.curseforge.com/minecraft/mc-mods/fiw-admin-utilities">FIW Admin Utilities</a></strong><br>
-<sub><a href="https://www.curseforge.com/minecraft/mc-mods/fiw-admin-utilities"><strong>77</strong></a> downloads · <a href="https://www.curseforge.com/minecraft/mc-mods/fiw-admin-utilities/files/10385462"><code>v1.4.0</code></a></sub>
+<sub><a href="https://www.curseforge.com/minecraft/mc-mods/fiw-admin-utilities"><strong>78</strong></a> downloads · <a href="https://www.curseforge.com/minecraft/mc-mods/fiw-admin-utilities/files/10385462"><code>v1.4.0</code></a></sub>
 <br><br>
 Maintenance and moderation tools<br>
 <sub>Updated 13d ago · MC 1.20.1 to 26.3 (6 versions)</sub><br>
@@ -91,6 +91,18 @@ Playtime, kills and deaths<br>
 <sub><a href="https://www.curseforge.com/minecraft/mc-mods/fiw-clock">CurseForge</a> · <a href="https://github.com/Fi3w0/Fiw-Clock">GitHub</a></sub>
 </td>
 <td width="50%" valign="top">
+<a href="https://www.curseforge.com/minecraft/mc-mods/applied-synapse"><img src="assets/banners/applied-synapse.jpg" width="100%" alt="Applied Synapse banner"></a><br>
+<a href="https://www.curseforge.com/minecraft/mc-mods/applied-synapse"><img src="https://media.forgecdn.net/avatars/thumbnails/2362/563/256/256/639342111755022501.png" width="40" height="40" align="left" alt="Applied Synapse icon"></a><strong><a href="https://www.curseforge.com/minecraft/mc-mods/applied-synapse">Applied Synapse</a></strong><br>
+<sub><a href="https://www.curseforge.com/minecraft/mc-mods/applied-synapse"><strong>70</strong></a> downloads · <a href="https://www.curseforge.com/minecraft/mc-mods/applied-synapse/files/10731257"><code>v1.0.0</code></a></sub>
+<br><br>
+Applied Energistics 2 add-on<br>
+<sub>Updated 1d ago · MC 1.19.2 to 26.4.1 (7 versions)</sub><br>
+<sub>Fabric · Forge · NeoForge</sub><br>
+<sub><a href="https://www.curseforge.com/minecraft/mc-mods/applied-synapse">CurseForge</a> · <a href="https://github.com/Fi3w0/Applied-Synapse">GitHub</a></sub>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
 <a href="https://www.curseforge.com/minecraft/mc-mods/fiw-graves"><img src="assets/banners/fiw-graves.jpg" width="100%" alt="FIW Graves banner"></a><br>
 <a href="https://www.curseforge.com/minecraft/mc-mods/fiw-graves"><img src="https://media.forgecdn.net/avatars/thumbnails/2365/573/256/256/639342602664902640.png" width="40" height="40" align="left" alt="FIW Graves icon"></a><strong><a href="https://www.curseforge.com/minecraft/mc-mods/fiw-graves">FIW Graves</a></strong><br>
 <sub><a href="https://www.curseforge.com/minecraft/mc-mods/fiw-graves"><strong>60</strong></a> downloads · <a href="https://www.curseforge.com/minecraft/mc-mods/fiw-graves/files/10385398"><code>v1.3.0</code></a></sub>
@@ -100,24 +112,12 @@ Death graves and loot backup<br>
 <sub>Fabric · Forge · NeoForge</sub><br>
 <sub><a href="https://www.curseforge.com/minecraft/mc-mods/fiw-graves">CurseForge</a> · <a href="https://github.com/Fi3w0/Fiw-Graves">GitHub</a></sub>
 </td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<a href="https://www.curseforge.com/minecraft/mc-mods/applied-synapse"><img src="assets/banners/applied-synapse.jpg" width="100%" alt="Applied Synapse banner"></a><br>
-<a href="https://www.curseforge.com/minecraft/mc-mods/applied-synapse"><img src="https://media.forgecdn.net/avatars/thumbnails/2362/563/256/256/639342111755022501.png" width="40" height="40" align="left" alt="Applied Synapse icon"></a><strong><a href="https://www.curseforge.com/minecraft/mc-mods/applied-synapse">Applied Synapse</a></strong><br>
-<sub><a href="https://www.curseforge.com/minecraft/mc-mods/applied-synapse"><strong>57</strong></a> downloads · <a href="https://www.curseforge.com/minecraft/mc-mods/applied-synapse/files/10731257"><code>v1.0.0</code></a></sub>
-<br><br>
-Applied Energistics 2 add-on<br>
-<sub>Updated today · MC 1.19.2 to 26.4.1 (7 versions)</sub><br>
-<sub>Fabric · Forge · NeoForge</sub><br>
-<sub><a href="https://www.curseforge.com/minecraft/mc-mods/applied-synapse">CurseForge</a> · <a href="https://github.com/Fi3w0/Applied-Synapse">GitHub</a></sub>
-</td>
 <td width="50%" valign="top">
 <strong>All 9 projects</strong><br>
 <sub>Daily snapshot from CurseForge</sub>
 <br><br>
 Each mod has its own GitHub repo and CurseForge page.<br>
-<sub>1,026 CurseForge downloads · 9 Minecraft versions</sub><br>
+<sub>1,075 CurseForge downloads · 9 Minecraft versions</sub><br>
 <sub><a href="https://github.com/Fi3w0">GitHub profile</a> · <a href="https://www.curseforge.com/members/fi3w0/projects">CurseForge profile</a> · <a href="mods.json">mods.json</a> · <a href="https://github.com/Fi3w0/Fiw-Mods/actions/workflows/update.yml">Sync status</a></sub>
 </td>
 </tr>
@@ -128,19 +128,19 @@ Each mod has its own GitHub repo and CurseForge page.<br>
 
 | Mod | Latest | Released | Minecraft | Loaders | CurseForge downloads |
 | --- | --- | --- | --- | --- | ---: |
-| [FIW Bosses](https://www.curseforge.com/minecraft/mc-mods/fiw-bosses) | [v1.3.4](https://www.curseforge.com/minecraft/mc-mods/fiw-bosses/files/10388000) | 2026-12-17 | 26.3, 26.1.2, 1.21.11, 1.21.8, 1.21.1, 1.20.1 | Fabric, Forge, NeoForge | 257 |
-| [FIW AntiCheat](https://www.curseforge.com/minecraft/mc-mods/fiw-anticheat) | [v2.2.1](https://www.curseforge.com/minecraft/mc-mods/fiw-anticheat/files/10385545) | 2026-12-17 | 26.3, 26.1.2, 1.21.11, 1.21.8, 1.21.1, 1.20.1 | Fabric, Forge, NeoForge | 212 |
-| [Project Timeless](https://www.curseforge.com/minecraft/mc-mods/project-timeless) | [v1.0.0](https://www.curseforge.com/minecraft/mc-mods/project-timeless/files/10579635) | 2026-12-24 | 26.3, 26.2, 26.1.2, 1.21.11, 1.21.1, 1.20.1 | Fabric, Forge, NeoForge | 104 |
+| [FIW Bosses](https://www.curseforge.com/minecraft/mc-mods/fiw-bosses) | [v1.3.4](https://www.curseforge.com/minecraft/mc-mods/fiw-bosses/files/10388000) | 2026-12-17 | 26.3, 26.1.2, 1.21.11, 1.21.8, 1.21.1, 1.20.1 | Fabric, Forge, NeoForge | 263 |
+| [FIW AntiCheat](https://www.curseforge.com/minecraft/mc-mods/fiw-anticheat) | [v2.2.1](https://www.curseforge.com/minecraft/mc-mods/fiw-anticheat/files/10385545) | 2026-12-17 | 26.3, 26.1.2, 1.21.11, 1.21.8, 1.21.1, 1.20.1 | Fabric, Forge, NeoForge | 214 |
+| [Project Timeless](https://www.curseforge.com/minecraft/mc-mods/project-timeless) | [v1.0.0](https://www.curseforge.com/minecraft/mc-mods/project-timeless/files/10579635) | 2026-12-24 | 26.3, 26.2, 26.1.2, 1.21.11, 1.21.1, 1.20.1 | Fabric, Forge, NeoForge | 126 |
 | [FIW Custom Items](https://www.curseforge.com/minecraft/mc-mods/fiw-custom-items) | [v1.3.5](https://www.curseforge.com/minecraft/mc-mods/fiw-custom-items/files/10387106) | 2026-12-17 | 26.3, 26.1.2, 1.21.11, 1.21.8, 1.21.1 | Fabric, NeoForge | 101 |
-| [FIW Warp](https://www.curseforge.com/minecraft/mc-mods/fiw-warp) | [v1.2.0](https://www.curseforge.com/minecraft/mc-mods/fiw-warp/files/10385433) | 2026-12-17 | 26.3, 26.1.2, 1.21.11, 1.21.8, 1.21.1, 1.20.1 | Fabric, Forge, NeoForge | 87 |
-| [FIW Admin Utilities](https://www.curseforge.com/minecraft/mc-mods/fiw-admin-utilities) | [v1.4.0](https://www.curseforge.com/minecraft/mc-mods/fiw-admin-utilities/files/10385462) | 2026-12-17 | 26.3, 26.1.2, 1.21.11, 1.21.8, 1.21.1, 1.20.1 | Fabric, Forge, NeoForge | 77 |
+| [FIW Warp](https://www.curseforge.com/minecraft/mc-mods/fiw-warp) | [v1.2.0](https://www.curseforge.com/minecraft/mc-mods/fiw-warp/files/10385433) | 2026-12-17 | 26.3, 26.1.2, 1.21.11, 1.21.8, 1.21.1, 1.20.1 | Fabric, Forge, NeoForge | 92 |
+| [FIW Admin Utilities](https://www.curseforge.com/minecraft/mc-mods/fiw-admin-utilities) | [v1.4.0](https://www.curseforge.com/minecraft/mc-mods/fiw-admin-utilities/files/10385462) | 2026-12-17 | 26.3, 26.1.2, 1.21.11, 1.21.8, 1.21.1, 1.20.1 | Fabric, Forge, NeoForge | 78 |
 | [FIW Clock](https://www.curseforge.com/minecraft/mc-mods/fiw-clock) | [v1.2.0](https://www.curseforge.com/minecraft/mc-mods/fiw-clock/files/10385493) | 2026-12-17 | 26.3, 26.1.2, 1.21.11, 1.21.8, 1.21.1, 1.20.1 | Fabric, Forge, NeoForge | 71 |
+| [Applied Synapse](https://www.curseforge.com/minecraft/mc-mods/applied-synapse) | [v1.0.0](https://www.curseforge.com/minecraft/mc-mods/applied-synapse/files/10731257) | 2026-12-30 | 26.4.1, 26.3, 26.2, 26.1.2, 1.21.1, 1.20.1, 1.19.2 | Fabric, Forge, NeoForge | 70 |
 | [FIW Graves](https://www.curseforge.com/minecraft/mc-mods/fiw-graves) | [v1.3.0](https://www.curseforge.com/minecraft/mc-mods/fiw-graves/files/10385398) | 2026-12-17 | 26.3, 26.1.2, 1.21.11, 1.21.8, 1.21.1, 1.20.1 | Fabric, Forge, NeoForge | 60 |
-| [Applied Synapse](https://www.curseforge.com/minecraft/mc-mods/applied-synapse) | [v1.0.0](https://www.curseforge.com/minecraft/mc-mods/applied-synapse/files/10731257) | 2026-12-30 | 26.4.1, 26.3, 26.2, 26.1.2, 1.21.1, 1.20.1, 1.19.2 | Fabric, Forge, NeoForge | 57 |
 
 </details>
 
-<sub>Checked 2026-12-31 00:39 UTC · stats from CurseForge (+36,296 earlier on Modrinth, not counted here) · generated by <a href="scripts/update.py">scripts/update.py</a> from <a href="mods.json">mods.json</a>.</sub>
+<sub>Checked 2026-12-31 13:56 UTC · stats from CurseForge (+36,296 earlier on Modrinth, not counted here) · generated by <a href="scripts/update.py">scripts/update.py</a> from <a href="mods.json">mods.json</a>.</sub>
 <!-- stats:end -->
 
 ## Legacy
